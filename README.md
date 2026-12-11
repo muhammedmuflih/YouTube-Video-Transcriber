@@ -13,7 +13,7 @@ flowchart LR
     E --> F[Progress and transcript download]
 ```
 
-Use a video you own or have permission to process. Install FFmpeg and Redis from their trusted distributions, review the repository dependencies, and use a disposable development environment. The local interface is the demo. Submit a short authorized clip, follow progress, and download the resulting transcript. The repository includes a project presentation for reference.
+Use a video you own or have permission to process. Install FFmpeg from its official distribution, review the repository dependencies, and use a disposable development environment. The local interface is the demo. Submit a short authorized clip, follow progress, and download the resulting transcript. The repository includes a project presentation for reference.
 
 A web application that converts YouTube videos to text with real-time progress tracking. This project solves the problem of long waiting times during transcription by providing detailed progress updates and efficient chunked processing.
 
@@ -36,7 +36,7 @@ A web application that converts YouTube videos to text with real-time progress t
 ### Prerequisites
 
 - Python 3.8+
-- FFmpeg (included in the project)
+- FFmpeg available on PATH. The default Flask application handles jobs in background threads and does not require Redis. The separate Celery task module requires its own broker configuration.
 - Internet connection for downloading models and videos
 
 ### Setup
@@ -123,7 +123,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Contact the repository maintainers for licensing terms.
 
 ## Acknowledgments
 
