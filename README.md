@@ -1,7 +1,19 @@
-
-
-```markdown
 # YouTube Video Transcriber
+
+## Project overview
+
+A Flask web application that turns the audio from a supported video URL into a downloadable transcript. Muflih contributed the main Flask application, task code, web interface, and documentation.
+
+```mermaid
+flowchart LR
+    A[Browser submits a video URL] --> B[Flask application]
+    B --> C[Background transcription task]
+    C --> D[yt-dlp and FFmpeg prepare audio]
+    D --> E[Whisper transcribes audio chunks]
+    E --> F[Progress and transcript download]
+```
+
+Use a video you own or have permission to process. Install FFmpeg from its official distribution, review the repository dependencies, and use a disposable development environment. The local interface is the demo. Submit a short authorized clip, follow progress, and download the resulting transcript. The repository includes a project presentation for reference.
 
 A web application that converts YouTube videos to text with real-time progress tracking. This project solves the problem of long waiting times during transcription by providing detailed progress updates and efficient chunked processing.
 
@@ -24,15 +36,15 @@ A web application that converts YouTube videos to text with real-time progress t
 ### Prerequisites
 
 - Python 3.8+
-- FFmpeg (included in the project)
+- FFmpeg available on PATH. The default Flask application handles jobs in background threads and does not require Redis. The separate Celery task module requires its own broker configuration.
 - Internet connection for downloading models and videos
 
 ### Setup
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/your-username/youtube-transcriber.git
-cd youtube-transcriber
+git clone https://github.com/muhammedmuflih/YouTube-Video-Transcriber.git
+cd YouTube-Video-Transcriber
 ```
 
 2. Create and activate a virtual environment:
@@ -111,7 +123,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Contact the repository maintainers for licensing terms.
 
 ## Acknowledgments
 
@@ -134,4 +146,3 @@ If you encounter any issues or have questions, please open an issue on GitHub.
 ---
 
 **Note**: This application is for educational and personal use only. Please respect YouTube's terms of service and copyright laws when using this tool.
-```
